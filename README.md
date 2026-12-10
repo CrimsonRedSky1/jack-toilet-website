@@ -19,7 +19,8 @@ Then open http://localhost:4173.
 - `index.html` — website structure and content
 - `styles.css` — responsive styling
 - `scripts/main.js` — mobile navigation and WhatsApp enquiry flow
-- `assets/` — original TNE logo and selected imagery
+- `assets/` — original TNE logo, service photographs and an illustrative generated hero photograph
+- `DESIGN-NOTES.md` — reference research, visual direction and image provenance
 - `.nojekyll` — serves the files directly on GitHub Pages
 
 ## GitHub Pages
@@ -37,6 +38,8 @@ No custom domain is configured. Add the new site's domain once it has been confi
 - The enquiry form opens a prefilled WhatsApp message; it does not store data or send messages automatically.
 - Pricing is quotation-based; no new warranties or testimonials have been invented.
 - Fonts load from Google Fonts with system fallbacks.
+- Motion includes a pausable marquee, staggered entrances, scroll reveals and subtle desktop parallax. System reduced-motion preferences take priority.
+- Service accordions update their supporting photograph. Home and commercial links preselect the enquiry property type.
 
 ## References
 
