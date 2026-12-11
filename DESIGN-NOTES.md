@@ -16,20 +16,20 @@ The research covered One Page Love's current service listings, hero, hero-banner
 
 ## Signature treatment
 
-Deep teal (#093e42), pale aqua (#b7eae3) and white. DM Sans with selective DM Serif Display italic emphasis. Full-bleed photography, open editorial sections, a continuous four-step journey and a restrained circular freshness motif.
+Deep teal (#093e42), pale aqua (#b7eae3) and white. DM Sans with selective DM Serif Display italic emphasis. Full-bleed photography, open editorial sections, a continuous four-step journey and a professional Phosphor duotone icon system.
 
 The sequence follows the reference's service narrative without copying its statistics, awards, claims, warranties or treatment methods. The customer quote is reused from the supplied local TNE Plumbing project and described as feedback on TNE's wider services. The drain-odour case study is paraphrased from tneplumbing.com.
 
 ## Motion and interactions
 
-- Looping announcement strip and rotating hero seal, both disabled by the motion control.
+- Looping announcement strip; the visible pause control and decorative hero seal were removed in the subsequent revision.
 - Staggered hero entrance and one-time scroll reveals using IntersectionObserver.
 - Gentle desktop hero parallax, scheduled with requestAnimationFrame.
 - Image zoom on service-card hover.
 - Native accessible service and FAQ disclosures; service panels update the adjacent image.
 - Mobile menu closes on navigation and Escape; Escape restores focus.
-- Home/commercial actions preselect the property type; service actions preselect the issue.
-- System `prefers-reduced-motion` takes priority. Without JavaScript the content stays visible, native disclosures work and direct contact links remain available.
+- Home/commercial and service actions now lead to dedicated service pages, whose enquiry forms preselect the relevant property or issue.
+- System `prefers-reduced-motion` takes priority without a visible motion control. Without JavaScript the content stays visible, native disclosures work and direct contact links remain available.
 - WhatsApp form assembles a URL locally and navigates in the same tab to avoid popup blockers. It does not send a message automatically or store the enquiry.
 
 ## Image provenance
@@ -43,3 +43,7 @@ Final image-generation prompt:
 ## Deployment
 
 Source stays at the repository root (`index.html`, `styles.css`, `scripts/main.js`, `assets/`), matching the plumbing project. No framework, build process, nested checkout or Sites publication was added for this revision. The earlier private Sites preview is not updated by these local changes.
+
+## Service-page expansion
+
+The residential and commercial subpages of Mouldgone informed the service-led structure: clear service introduction, symptoms or property context, scope, preparation, FAQs and enquiry. The copy, imagery, company details and claims are TNE-specific. Five static service pages now include unique SEO metadata and structured data; see README.md for the deployment URL configuration. Phosphor icons replace the initial hand-drawn shapes, and the existing Thong Nian favicon replaces the decorative browser icon.

@@ -1,22 +1,22 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const scriptBase = new URL('../', document.currentScript.src);
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#navigation');
   const header = document.querySelector('.site-header');
-  const motionButton = document.querySelector('#motion-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let motionPaused = reducedMotion.matches;
-  let userSetMotion = false;
 
   function closeMenu(returnFocus = false) {
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.querySelector('use').setAttribute('href', '#i-menu');
     nav.classList.remove('open');
     if (returnFocus) toggle.focus();
   }
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
     nav.classList.toggle('open', open);
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
@@ -36,13 +36,13 @@
   document.querySelector('#year').textContent = new Date().getFullYear();
 
   // Keep the enquiry on the visitor's device until they choose to send it in WhatsApp.
-  document.querySelector('#enquiry').addEventListener('submit', event => {
+  document.querySelector('#enquiry')?.addEventListener('submit', event => {
     event.preventDefault();
     const issue = document.querySelector('#issue').value;
     const property = document.querySelector('#property').value;
     const area = document.querySelector('#area').value.trim();
     const message = document.querySelector('#message').value.trim();
-    const text = `Hello TNE, I would like to enquire about toilet and drain odour servicing.\n\nIssue: ${issue}\nProperty: ${property}${area ? `\nArea: ${area}` : ''}${message ? `\nDetails: ${message}` : ''}\n\nPlease advise on the next step and quotation.`;
+    const text = `Hello TNEdraincare, I would like to enquire about toilet and drain odour servicing.\n\nIssue: ${issue}\nProperty: ${property}${area ? `\nArea: ${area}` : ''}${message ? `\nDetails: ${message}` : ''}\n\nPlease advise on the next step and quotation.`;
     // Same-tab navigation works on mobile and avoids popup blockers.
     window.location.assign(`https://wa.me/6585037300?text=${encodeURIComponent(text)}`);
   });
@@ -55,36 +55,16 @@
   };
   const serviceDetails = [...document.querySelectorAll('[data-service]')];
   serviceDetails.forEach(detail => detail.addEventListener('toggle', () => {
-    if (!detail.open) return;
+    if (!detail.open || !servicePhoto) return;
     serviceDetails.forEach(other => { if (other !== detail) other.open = false; });
     const photo = servicePhotos[detail.dataset.service];
-    servicePhoto.src = photo.src;
+    servicePhoto.src = new URL(photo.src, scriptBase).href;
     servicePhoto.alt = photo.alt;
   }));
 
-  function updateMotion() {
-    root.classList.toggle('motion-paused', motionPaused || reducedMotion.matches);
-    const paused = motionPaused || reducedMotion.matches;
-    motionButton.setAttribute('aria-pressed', String(paused));
-    motionButton.setAttribute('aria-label', paused ? 'Resume animations' : 'Pause animations');
-    motionButton.querySelector('.pause-icon').textContent = paused ? '▷' : 'Ⅱ';
-    motionButton.querySelector('.motion-label').textContent = paused ? 'Resume motion' : 'Pause motion';
-    // A system preference always wins; the control explains why motion stays off.
-    motionButton.disabled = reducedMotion.matches;
-    if (reducedMotion.matches) {
-      motionButton.setAttribute('aria-label', 'Animations disabled by your reduced motion preference');
-      motionButton.querySelector('.motion-label').textContent = 'Motion off';
-    }
-    updateScroll();
-  }
-  motionButton.addEventListener('click', () => {
-    userSetMotion = true;
-    motionPaused = !motionPaused;
-    updateMotion();
-  });
   reducedMotion.addEventListener('change', () => {
-    if (!userSetMotion) motionPaused = reducedMotion.matches;
-    updateMotion();
+    if (reducedMotion.matches) document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    updateScroll();
   });
 
   // Progressive enhancement: all content is visible if JavaScript or observers are unavailable.
@@ -101,6 +81,13 @@
     document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
   }
 
+  const serviceMenu = document.querySelector('.nav-services');
+  document.addEventListener('click', event => {
+    if (serviceMenu?.open && !serviceMenu.contains(event.target)) serviceMenu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && serviceMenu?.open) { serviceMenu.open = false; serviceMenu.querySelector('summary').focus(); }
+  });
   const hero = document.querySelector('.hero');
   const progress = document.querySelector('.scroll-progress');
   let scrollQueued = false;
@@ -110,9 +97,9 @@
     header.classList.toggle('scrolled', scroll > 40);
     const maxScroll = root.scrollHeight - window.innerHeight;
     progress.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, Math.max(0, scroll / maxScroll)) : 0})`;
-    const animate = !motionPaused && !reducedMotion.matches && window.innerWidth > 600;
-    const shift = animate ? -Math.min(scroll * 0.09, hero.offsetHeight * 0.08) : 0;
-    hero.style.setProperty('--hero-shift', `${shift}px`);
+    const animate = !reducedMotion.matches && window.innerWidth > 600;
+    const shift = animate && hero ? -Math.min(scroll * 0.09, hero.offsetHeight * 0.08) : 0;
+    if (hero) hero.style.setProperty('--hero-shift', `${shift}px`);
   }
   function queueScroll() {
     if (!scrollQueued) {
@@ -122,5 +109,5 @@
   }
   window.addEventListener('scroll', queueScroll, { passive: true });
   window.addEventListener('resize', queueScroll, { passive: true });
-  updateMotion();
+  updateScroll();
 })();

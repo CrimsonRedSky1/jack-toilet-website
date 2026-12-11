@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crimsonredsky1.github.io/jack-toilet-website/sitemap.xml

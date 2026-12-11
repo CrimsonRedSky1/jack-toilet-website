@@ -1,6 +1,6 @@
-# TNE Toilet & Drain Odour Care
+# TNEdraincare
 
-A standalone static website for toilet odour, floor trap and drain servicing, using the same folder structure as the TNE Plumbing project.
+A static six-page website for toilet odour, floor trap and drain servicing, using the same folder structure as the TNE Plumbing project.
 
 ## Open locally
 
@@ -38,8 +38,8 @@ No custom domain is configured. Add the new site's domain once it has been confi
 - The enquiry form opens a prefilled WhatsApp message; it does not store data or send messages automatically.
 - Pricing is quotation-based; no new warranties or testimonials have been invented.
 - Fonts load from Google Fonts with system fallbacks.
-- Motion includes a pausable marquee, staggered entrances, scroll reveals and subtle desktop parallax. System reduced-motion preferences take priority.
-- Service accordions update their supporting photograph. Home and commercial links preselect the enquiry property type.
+- Motion includes a marquee, staggered entrances, scroll reveals and subtle desktop parallax. System reduced-motion preferences take priority. The visible motion control has been removed.
+- Service accordions update their supporting photograph. Service links open dedicated pages with relevant enquiry defaults.
 
 ## References
 
@@ -48,3 +48,33 @@ No custom domain is configured. Add the new site's domain once it has been confi
 - https://tneplumbing.com/: company identity, contacts and drain-odour case study.
 
 The original `jack-plumbing-website` project is unchanged. This repository is now the source for GitHub deployment; the earlier private Sites preview is a separate snapshot.
+
+## Service pages and SEO
+
+Five distinct, directly served pages are linked from the homepage, service menu, footer and related-service sections:
+
+- `floor-trap-servicing-singapore/`
+- `toilet-odour-removal-singapore/`
+- `drain-cleaning-singapore/`
+- `residential-toilet-odour-services/`
+- `commercial-toilet-odour-services/`
+
+Each has a unique title, description, H1, canonical URL, social metadata, service-specific content and FAQs, plus Service, BreadcrumbList and FAQPage structured data. The homepage includes the company’s Plumber and WebSite data. No ratings or prices are fabricated. Structured data does not guarantee enhanced search results or rankings.
+
+`site-config.json` currently uses the repository’s expected GitHub Pages URL, `https://crimsonredsky1.github.io/jack-toilet-website/`. This is deployment configuration, not confirmation that the site is published. When a custom domain is chosen, update that URL and run:
+
+```sh
+python3 scripts/build-service-pages.py
+```
+
+This refreshes the static pages, homepage metadata, `sitemap.xml` and `robots.txt`. It uses only Python's standard library. GitHub Pages serves the generated HTML as-is; no build command is needed for deployment. Edit service copy in `scripts/service-pages.json`; the generator reuses the homepage header, icons, footer and enquiry form.
+
+Submit the deployed sitemap through Search Console. A project-level `robots.txt` is not the host-root robots file on GitHub Pages; it becomes applicable at the domain root when deployed on a custom domain. The pages themselves contain no indexing restrictions.
+
+## Icons
+
+Phosphor duotone SVG assets are stored locally in `assets/icons/`, with their MIT license in `assets/icons/LICENSE`. Shared inline symbols use these assets without a third-party runtime. The browser and touch icons reuse the Thong Nian image from the original plumbing project.
+
+## Brand architecture
+
+TNEdraincare is the toilet, drain and mould-care service website operated by Thong Nian Engineering. TNEplumbing is its separate plumbing-services website, not the parent company. The shared company logo, contact details and existing plumbing review attributions remain intact. Detailed mould service pages and treatment claims have not been added; the current five service pages cover the established toilet and drain scope. The repository name and deployment URL are unchanged.
