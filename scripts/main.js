@@ -51,7 +51,7 @@
   const servicePhotos = {
     trap: { src: 'assets/trap-servicing.webp', alt: 'TNE technician servicing a household drain' },
     toilet: { src: 'assets/bathroom.webp', alt: 'Modern bathroom with a basin and toilet from TNE’s plumbing website' },
-    drain: { src: 'assets/jetting.webp', alt: 'TNE high-pressure drain jetting equipment in use' }
+    drain: { src: 'assets/trap-servicing.webp', alt: 'TNE technician servicing a household drain' }
   };
   const serviceDetails = [...document.querySelectorAll('[data-service]')];
   serviceDetails.forEach(detail => detail.addEventListener('toggle', () => {

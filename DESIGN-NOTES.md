@@ -18,7 +18,7 @@ The research covered One Page Love's current service listings, hero, hero-banner
 
 Deep teal (#093e42), pale aqua (#b7eae3) and white. DM Sans with selective DM Serif Display italic emphasis. Full-bleed photography, open editorial sections, a continuous four-step journey and a professional Phosphor duotone icon system.
 
-The sequence follows the reference's service narrative without copying its statistics, awards, claims, warranties or treatment methods. The customer quote is reused from the supplied local TNE Plumbing project and described as feedback on TNE's wider services. The drain-odour case study is paraphrased from tneplumbing.com.
+The sequence follows the reference's service narrative without copying its statistics, awards, claims, warranties or treatment methods. The three customer reviews (WY Chong, keok choon seah and babablacksheep) are reproduced verbatim from the manually selected Google review set in the supplied local TNE Plumbing project's scripts/main.js. That project's review component displays five stars. They are attributed to Thong Nian Engineering's wider services and linked to its Google listing; they are not fetched through an API or independently reverified against Google in this revision. The former case study and equipment imagery have been removed to keep the service positioning distinct.
 
 ## Motion and interactions
 
@@ -47,3 +47,7 @@ Source stays at the repository root (`index.html`, `styles.css`, `scripts/main.j
 ## Service-page expansion
 
 The residential and commercial subpages of Mouldgone informed the service-led structure: clear service introduction, symptoms or property context, scope, preparation, FAQs and enquiry. The copy, imagery, company details and claims are TNE-specific. Five static service pages now include unique SEO metadata and structured data; see README.md for the deployment URL configuration. Phosphor icons replace the initial hand-drawn shapes, and the existing Thong Nian favicon replaces the decorative browser icon.
+
+## December 2026 navigation and ticker fix
+
+The header navigation has its own stacking layer above the non-interactive scroll-progress line. The ticker has two identical, non-shrinking groups, each at least as wide as its container, so the 50% translation ends at the matching start of the second group. Hover and focus no longer pause it; the system reduced-motion preference remains supported. Desktop (1440px) and mobile (390px) previews were checked, including the service dropdown and drain-cleaning page.

@@ -45,7 +45,7 @@ No custom domain is configured. Add the new site's domain once it has been confi
 
 - Client brief: separate TNE website for toilet odours, floor traps and drains.
 - https://mouldgone.com/: specialist-service positioning and enquiry-led structure.
-- https://tneplumbing.com/: company identity, contacts and drain-odour case study.
+- https://tneplumbing.com/: company identity and contacts.
 
 The original `jack-plumbing-website` project is unchanged. This repository is now the source for GitHub deployment; the earlier private Sites preview is a separate snapshot.
 
@@ -78,3 +78,5 @@ Phosphor duotone SVG assets are stored locally in `assets/icons/`, with their MI
 ## Brand architecture
 
 TNEdraincare is the toilet, drain and mould-care service website operated by Thong Nian Engineering. TNEplumbing is its separate plumbing-services website, not the parent company. The shared company logo, contact details and existing plumbing review attributions remain intact. Detailed mould service pages and treatment claims have not been added; the current five service pages cover the established toilet and drain scope. The repository name and deployment URL are unchanged.
+
+Reviews are manually selected entries reused from the TNE Plumbing project, attributed to Thong Nian Engineering and linked to Google. They do not use a live Google API. See DESIGN-NOTES.md for provenance.
