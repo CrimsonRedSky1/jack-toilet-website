@@ -55,7 +55,7 @@ if '<details class="nav-services">' in home:
     home = re.sub(r'<details class="nav-services">.*?</details>',lambda m:dropdown,home,flags=re.S)
 else:
     home = home.replace('<a href="#services">Our services</a>',dropdown,1)
-explore = '<div><h3>Explore</h3>'+''.join(f'<a href="{p["slug"]}/index.html">{escape(p["name"])}</a>' for p in pages)+'<a href="#faq">Common questions</a></div>'
+explore = '<div><h3>Explore</h3>'+''.join(f'<a href="{p["slug"]}/index.html">{escape(p["name"].removesuffix(" services"))}</a>' for p in pages)+'<a href="#faq">Common questions</a></div>'
 home = re.sub(r'<div><h3>Explore</h3>.*?</div>',lambda m:explore,home,flags=re.S)
 homegraph = [business,{'@type':'WebSite','@id':BASE+'#website','name':'TNEdraincare','url':BASE,'publisher':{'@id':BASE+'#business'}},{'@type':'WebPage','@id':BASE+'#webpage','url':BASE,'name':'TNEdraincare | Toilet, Drain & Mould Care Singapore','isPartOf':{'@id':BASE+'#website'},'about':{'@id':BASE+'#business'}}]
 home = re.sub(r'<head>.*?</head>',lambda m:head('TNEdraincare | Toilet, Drain & Mould Care Singapore','TNEdraincare by Thong Nian Engineering. Toilet, drain and mould care for Singapore homes and businesses. Enquire about assessment and servicing.',BASE,'',homegraph,preload=True),home,flags=re.S)
