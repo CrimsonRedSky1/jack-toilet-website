@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" fill="none">
+  <defs>
+    <linearGradient id="wash" x2=".85" y2="1">
+      <stop stop-color="#c1ebe4"/>
+      <stop offset="1" stop-color="#e6f6f4" stop-opacity=".15"/>
+    </linearGradient>
+    <path id="rim" d="M-212-7C-203-134-124-176-13-187S207-145 215-44 137 75 81 138-64 225-139 164-221 66-212-7Z"/>
+  </defs>
+  <g transform="translate(300 280)">
+    <use href="#rim" fill="url(#wash)" transform="rotate(-18) scale(1.05)"/>
+    <g stroke="#65b9b0" stroke-opacity=".52" stroke-width="1.1">
+      <use href="#rim" transform="rotate(13) scale(1.28)"/>
+      <use href="#rim" transform="rotate(10) scale(1.21)"/>
+      <use href="#rim" transform="rotate(7) scale(1.14)"/>
+      <use href="#rim" transform="rotate(4) scale(1.07)"/>
+      <use href="#rim"/>
+      <use href="#rim" transform="rotate(-5) scale(.93)"/>
+      <use href="#rim" transform="rotate(-10) scale(.86)"/>
+    </g>
+  </g>
+</svg>

@@ -122,3 +122,47 @@ svg{fill:currentColor;stroke:none;stroke-width:0}
 .review-person{margin-top:auto;padding-top:28px}
 .reviews-link{margin-top:30px}
 @media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+
+/* Water contours sit behind the content and clip at the section edges. */
+:is(.why,.treatment,.reviews,.service-hero,.service-scope,.service-preparation,.journey){
+  position:relative;
+  isolation:isolate;
+}
+:is(.why,.treatment,.reviews,.service-hero,.service-scope,.service-preparation,.journey,.contact,.hero)::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:url("assets/tidal-pool.svg") no-repeat var(--pool-position, right -15vw top -9vw) / clamp(360px,42vw,760px) auto;
+  opacity:.35;
+}
+.why{--pool-position:left -21vw top -10vw}
+.treatment,.service-scope{--pool-position:right -24vw bottom -5vw}
+.reviews{--pool-position:left -19vw top 10%}
+.service-hero{--pool-position:right -7vw center}
+:is(.journey,.contact,.service-preparation,.hero)::before{
+  background:url("assets/water-current.svg") no-repeat right -12vw bottom -8vw / 74vw auto;
+  opacity:.19;
+}
+.journey,.service-preparation,.contact{
+  background-image:radial-gradient(ellipse at 95% 95%,#17635f,transparent 62%);
+}
+.contact::before{
+  transform:scaleX(-1);
+  opacity:.12;
+}
+.hero::before{
+  background-position:right -7vw bottom -6vw;
+  background-size:55vw auto;
+  opacity:.22;
+}
+@media(max-width:760px){
+  .why,.reviews{--pool-position:left -225px top -65px}
+  .treatment,.service-scope,.service-hero{--pool-position:right -235px top 5%}
+  :is(.journey,.contact,.service-preparation,.hero)::before{
+    background-size:650px auto;
+    background-position:right -200px bottom -80px;
+    opacity:.13;
+  }
+}
